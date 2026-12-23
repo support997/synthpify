@@ -126,7 +126,7 @@ const Connect = () => {
     {
       title: "Real Estate Investment & PropTech",
       icon: <Building2 className="h-5 w-5 text-red-500" />,
-      desc: "Institutional financial modeling platforms (like Propshinsa.com) for real-time cap-rate, cash-on-cash, and fix-and-flip deal underwriting in under 2 minutes, paired with 24/7 conversational voice agents capturing prospective buyer and seller leads."
+      desc: "Institutional financial modeling platforms (like Propshinsa) for real-time cap-rate, cash-on-cash, and fix-and-flip deal underwriting in under 2 minutes, paired with 24/7 conversational voice agents capturing prospective buyer and seller leads."
     },
     {
       title: "Home & Field Trade Services",
@@ -395,16 +395,11 @@ const Connect = () => {
 
                   {/* Propshinsa */}
                   <a 
-                    href="https://propshinsa.com/" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
+                    href="/projects" 
                     className="block p-3 rounded-2xl bg-white border border-neutral-200/70 hover:border-amber-300 shadow-sm transition-all group hover:shadow"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-[13px] text-neutral-900 group-hover:text-amber-600 transition-colors">Propshinsa.com</span>
-                        <ExternalLink className="w-3 h-3 text-neutral-400" />
-                      </div>
+                      <span className="font-bold text-[13px] text-neutral-900 group-hover:text-amber-600 transition-colors">Propshinsa</span>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
                         Real Estate FinTech
                       </span>

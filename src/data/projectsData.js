@@ -298,7 +298,7 @@ export const projects = [
   {
     id: 'propshinsa',
     name: 'Propshinsa',
-    liveUrl: 'https://propshinsa.com/',
+    liveUrl: null,
     tagline: 'Intelligent Real Estate Investment & Underwriting Platform',
     category: 'FinTech & PropTech',
     industry: 'Real Estate & Private Equity',
@@ -348,7 +348,7 @@ export const projects = [
         tabName: 'Investment Dashboard',
         title: 'Portfolio Investment Dashboard & Deal Pipeline',
         category: 'Portfolio Management & KPI Intelligence',
-        urlPath: 'propshinsa.com/dashboard',
+        urlPath: 'app.propshinsa.internal/dashboard',
         image: '/propshinsa-dashboard.png',
         desc: 'Central command for real estate investors and syndicators. Surfaces aggregate portfolio valuation, equity accrual, monthly net cash flows, target cap rate benchmarks, and active deal underwriting status across the acquisition pipeline.',
         highlights: [
@@ -363,7 +363,7 @@ export const projects = [
         tabName: 'Rental Strategy',
         title: 'Long-Term Rental Financial Modeling & Cash Flow Breakdown',
         category: 'Cash Flow & Debt Underwriting',
-        urlPath: 'propshinsa.com/property/2171-12th-st-sw/rental',
+        urlPath: 'app.propshinsa.internal/property/2171-12th-st-sw/rental',
         image: '/propshinsa-rental-analysis.png',
         desc: 'In-depth rental investment analyzer modeling gross rents, operating expenses, debt service coverage, and net cash flow with real-time sensitivity analysis and instant cap rate recalculation.',
         highlights: [
@@ -378,7 +378,7 @@ export const projects = [
         tabName: 'Fix & Flip Audit',
         title: 'Fix & Flip Profitability & AI Deal Audit Engine',
         category: 'Automated Risk Assessment & Flipping',
-        urlPath: 'propshinsa.com/property/2171-12th-st-sw/fix-and-flip',
+        urlPath: 'app.propshinsa.internal/property/2171-12th-st-sw/fix-and-flip',
         image: '/propshinsa-fix-flip-audit.png',
         desc: 'Rapid exit-strategy comparison engine contrasting rental cash flows against fix-and-flip margins, powered by an AI Deal Audit that cross-references financial viability, neighborhood safety, and macroeconomic trends.',
         highlights: [
@@ -393,7 +393,7 @@ export const projects = [
         tabName: 'SaaS Tiers & Credits',
         title: 'Subscription Tiers & AI Underwriting Credit Matrix',
         category: 'SaaS Monetization & Credit Engine',
-        urlPath: 'propshinsa.com/pricing',
+        urlPath: 'app.propshinsa.internal/pricing',
         image: '/propshinsa-pricing-plans.png',
         desc: 'Tiered subscription engine supporting individual hobbyist investors through full-scale investment syndicates, equipped with real-time AI credit quotas, monthly/annual billing cycles, and feature access gates.',
         highlights: [
@@ -408,7 +408,7 @@ export const projects = [
         tabName: 'Property Intake',
         title: 'Omni-Channel Property Intake & Data Ingestion Engine',
         category: 'Multi-Source Data Extraction',
-        urlPath: 'propshinsa.com/properties/add',
+        urlPath: 'app.propshinsa.internal/properties/add',
         image: '/propshinsa-add-property.png',
         desc: 'A flexible, multi-modal intake system allowing investors to ingest property leads from URLs, MLS PDF brochures, parcel records, or GPS coordinates directly in the field.',
         highlights: [

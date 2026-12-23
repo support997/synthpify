@@ -112,18 +112,28 @@ export default function ProjectModal({ project, onClose, onScheduleClick }) {
               <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                 <div>
                   <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider block">Platform Showcase</span>
-                  <span className="text-sm font-semibold text-slate-900 block">Interactive Demo Site + Mobile Merchant Admin Suite</span>
-                  <span className="text-xs text-slate-600 block mt-0.5">The demo ordering and loyalty app is live online; the merchant administrative views are showcased below.</span>
+                  <span className="text-sm font-semibold text-slate-900 block">
+                    {project.liveUrl
+                      ? 'Interactive Demo Site + Mobile Merchant Admin Suite'
+                      : 'Customer App + Mobile Merchant Admin Suite'}
+                  </span>
+                  <span className="text-xs text-slate-600 block mt-0.5">
+                    {project.liveUrl
+                      ? 'The demo ordering and loyalty app is live online; the merchant administrative views are showcased below.'
+                      : 'Explore the customer loyalty app and merchant administrative views showcased below.'}
+                  </span>
                 </div>
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition shadow shrink-0"
-                >
-                  <span>Open Demo Site</span>
-                  <ExternalLink size={14} />
-                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition shadow shrink-0"
+                  >
+                    <span>Open Demo Site</span>
+                    <ExternalLink size={14} />
+                  </a>
+                )}
               </div>
             ) : project.liveUrl ? (
               <div className="p-4 rounded-2xl bg-blue-50/90 border border-blue-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
