@@ -1,7 +1,8 @@
 import './index.css'
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import VapiWidget from './components/VapiWidget'
+import BookingModal from './components/BookingModal'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -24,19 +25,19 @@ function ScrollToTop() {
   return null;
 }
 
-function AppContent({ handleStartCall, vapiRef }) {
+function AppContent({ onScheduleClick, isBookingOpen, onCloseBooking, vapiRef }) {
   const location = useLocation();
   const isConnectPage = location.pathname === '/connect';
 
   return (
     <div className="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-100 selection:text-brand-700 min-h-screen flex flex-col">
       <ScrollToTop />
-      {!isConnectPage && <Navbar onScheduleClick={handleStartCall} />}
+      {!isConnectPage && <Navbar onScheduleClick={onScheduleClick} />}
 
       <Routes>
-        <Route path="/" element={<Home onScheduleClick={handleStartCall} />} />
-        <Route path="/engivo" element={<Engivo onScheduleClick={handleStartCall} />} />
-        <Route path="/projects" element={<Projects onScheduleClick={handleStartCall} />} />
+        <Route path="/" element={<Home onScheduleClick={onScheduleClick} />} />
+        <Route path="/engivo" element={<Engivo onScheduleClick={onScheduleClick} />} />
+        <Route path="/projects" element={<Projects onScheduleClick={onScheduleClick} />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/security" element={<Security />} />
@@ -48,20 +49,31 @@ function AppContent({ handleStartCall, vapiRef }) {
 
       {!isConnectPage && <Footer />}
       {!isConnectPage && <VapiWidget ref={vapiRef} apiKey={import.meta.env.VITE_VAPI_API_KEY} assistantId={import.meta.env.VITE_VAPI_ASSISTANT_ID} />}
+      <BookingModal isOpen={isBookingOpen} onClose={onCloseBooking} />
     </div>
   );
 }
 
 function App() {
   const vapiRef = useRef(null)
+  const [isBookingOpen, setIsBookingOpen] = useState(false)
 
-  const handleStartCall = () => {
-    vapiRef.current?.startCall();
+  const handleOpenBooking = () => {
+    setIsBookingOpen(true);
+  };
+
+  const handleCloseBooking = () => {
+    setIsBookingOpen(false);
   };
 
   return (
     <Router>
-      <AppContent handleStartCall={handleStartCall} vapiRef={vapiRef} />
+      <AppContent
+        onScheduleClick={handleOpenBooking}
+        isBookingOpen={isBookingOpen}
+        onCloseBooking={handleCloseBooking}
+        vapiRef={vapiRef}
+      />
     </Router>
   )
 }
