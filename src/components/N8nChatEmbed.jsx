@@ -30,12 +30,12 @@ export default function N8nChatEmbed() {
     (async () => {
       try {
         const { createChat } = await import(/* @vite-ignore */ N8N_ESM);
-        const webhookUrl = import.meta.env.VITE_N8N_CHAT_WEBHOOK_URL || 'https://n8n-synthpify.onrender.com/webhook/fa608d72-de1f-4d49-9b6e-36d20e4d61d1/chat';
+        const webhookUrl = '/api/chat';
 
         const inst = createChat({
           webhookUrl,
           mode: 'window',                  // FAB + modal (bottom-right)
-          loadPreviousSession: true,
+          loadPreviousSession: false,
           showWelcomeScreen: false,
           defaultLanguage: 'en',
           initialMessages: [

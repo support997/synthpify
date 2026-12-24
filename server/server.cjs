@@ -30,6 +30,8 @@ if (missingSmtp.length) {
 // Express app initialization
 //
 const app = express();
+// Trust first proxy (e.g. Render) so rate limiting uses the real client IP
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '100kb' }));
 
 //

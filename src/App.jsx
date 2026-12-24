@@ -2,7 +2,6 @@ import './index.css'
 import React, { useRef } from 'react'
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import VapiWidget from './components/VapiWidget'
-import N8nChatEmbed from './components/N8nChatEmbed'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -33,7 +32,6 @@ function AppContent({ handleStartCall, vapiRef }) {
     <div className="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-100 selection:text-brand-700 min-h-screen flex flex-col">
       <ScrollToTop />
       {!isConnectPage && <Navbar onScheduleClick={handleStartCall} />}
-      {!isConnectPage && <N8nChatEmbed />}
 
       <Routes>
         <Route path="/" element={<Home onScheduleClick={handleStartCall} />} />
