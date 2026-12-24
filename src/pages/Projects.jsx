@@ -57,7 +57,7 @@ export default function Projects({ onScheduleClick }) {
       {/* Projects Grid */}
       <section className="px-6 pb-24">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className={`grid gap-8 ${filteredProjects.length === 4 || filteredProjects.length === 2 ? 'md:grid-cols-2' : filteredProjects.length === 1 ? 'max-w-xl mx-auto' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
             {filteredProjects.map((project) => (
               <ProjectCard
                 key={project.id}

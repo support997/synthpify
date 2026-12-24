@@ -1,8 +1,12 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Zap, Settings, Command, RefreshCw, Cpu, Code2, Layers, CheckCircle2, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function About() {
+  useEffect(() => {
+    document.title = "About Us | Synthpify";
+  }, []);
+
   return (
     <div className="pt-32 pb-24 px-6 max-w-6xl mx-auto flex-grow">
       {/* Intro Section */}

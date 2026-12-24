@@ -1,8 +1,12 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Sparkles, ArrowRight, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function Contact() {
+  useEffect(() => {
+    document.title = "Contact Us | Synthpify";
+  }, []);
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -212,10 +216,11 @@ export default function Contact() {
 
                 {/* Project Type Selector */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  <label htmlFor="contact-project-type" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                     What are you looking to build?
                   </label>
                   <select
+                    id="contact-project-type"
                     name="projectType"
                     value={formData.projectType}
                     onChange={handleChange}
@@ -230,12 +235,14 @@ export default function Contact() {
                 {/* Name & Email Row */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label htmlFor="contact-name" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                       Full Name *
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       name="name"
+                      autoComplete="name"
                       required
                       placeholder="e.g. Sarah Jenkins"
                       value={formData.name}
@@ -244,12 +251,14 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                       Email Address *
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
+                      autoComplete="email"
                       required
                       placeholder="sarah@company.com"
                       value={formData.email}
@@ -262,12 +271,14 @@ export default function Contact() {
                 {/* Phone & Company Row */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                       Phone Number
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       name="phone"
+                      autoComplete="tel"
                       placeholder="(555) 000-0000"
                       value={formData.phone}
                       onChange={handleChange}
@@ -275,12 +286,14 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    <label htmlFor="contact-company" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                       Company / Organization
                     </label>
                     <input
+                      id="contact-company"
                       type="text"
                       name="company"
+                      autoComplete="organization"
                       placeholder="e.g. Acme Hospitality"
                       value={formData.company}
                       onChange={handleChange}
@@ -291,10 +304,11 @@ export default function Contact() {
 
                 {/* Message */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  <label htmlFor="contact-message" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                     Project Goals & Requirements *
                   </label>
                   <textarea
+                    id="contact-message"
                     name="message"
                     required
                     rows={4}

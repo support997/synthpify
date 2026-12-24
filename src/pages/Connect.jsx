@@ -460,27 +460,6 @@ const Connect = () => {
                 More...
               </Button>
               <div className="flex-1"></div>
-              
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button 
-                    variant="ghost" 
-                    className="text-white hover:bg-white/10 bg-white/5 rounded-xl font-semibold text-[14px] hidden sm:flex"
-                  >
-                    Share
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="center" sideOffset={12} className="w-48 bg-[#1A1A1A] text-white border-white/10 rounded-xl p-2 shadow-2xl">
-                  <DropdownMenuItem onClick={handleCopyLink} className="focus:bg-white/10 rounded-lg cursor-pointer font-medium py-2 text-xs">
-                    <Copy className="w-4 h-4 mr-2" />
-                    {copied ? "Copied!" : "Copy Link"}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={handleEmailShare} className="focus:bg-white/10 rounded-lg cursor-pointer font-medium py-2 text-xs">
-                    <Mail className="w-4 h-4 mr-2" />
-                    Share via Email
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
 
               <Button 
                 className="bg-white text-black hover:bg-neutral-200 rounded-xl font-bold text-[14px] px-5" 

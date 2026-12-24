@@ -162,16 +162,16 @@ export default function ProjectModal({ project, onClose, onScheduleClick }) {
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span>Production System Screens</span>
                     </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                    <h3 className="text-lg sm:text-xl font-bold text-white flex flex-wrap items-center gap-2">
                       <span>Production Application Walkthrough</span>
-                      <span className="text-xs font-normal text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md">
+                      <span className="text-xs font-normal text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md whitespace-nowrap shrink-0">
                         {activeScreenIndex + 1} of {project.gallery.length}
                       </span>
                     </h3>
                   </div>
 
                   {/* Module Selector Tabs */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     {project.gallery.map((screen, idx) => (
                       <button
                         key={screen.id}

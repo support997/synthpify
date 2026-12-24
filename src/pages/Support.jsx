@@ -1,7 +1,11 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { LifeBuoy, BookOpen, MessageCircle } from 'lucide-react'
 
 export default function Support() {
+    useEffect(() => {
+        document.title = "Help Center & Support | Synthpify";
+    }, []);
+
     return (
         <div className="pt-32 pb-20 px-6 max-w-4xl mx-auto">
             <div className="mb-12">

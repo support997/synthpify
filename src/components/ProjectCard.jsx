@@ -85,8 +85,8 @@ export default function ProjectCard({ project, onSelect }) {
       </div>
 
       {/* Card Body */}
-      <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
-        <div>
+      <div className="p-6 md:p-8 flex-1 flex flex-col">
+        <div className="flex-1">
           <div className="flex items-center justify-between gap-2 mb-2">
             <h3 className="text-2xl font-bold text-slate-900 tracking-tight group-hover:text-brand-600 transition-colors">
               {project.name}
@@ -129,19 +129,20 @@ export default function ProjectCard({ project, onSelect }) {
               </a>
             </div>
           )}
+        </div>
 
-          {/* Metrics Spotlight Grid */}
-          <div className="grid grid-cols-2 gap-3 mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+        {/* Metrics Spotlight Grid */}
+        <div className="grid grid-cols-2 gap-3 mb-5 bg-slate-50 p-4 rounded-2xl border border-slate-100 mt-auto">
             {project.metrics.slice(0, 2).map((m, idx) => (
-              <div key={idx} className="flex flex-col">
-                <span className="text-xl font-extrabold text-slate-900 tracking-tight">{m.value}</span>
+              <div key={idx} className="flex flex-col min-w-0">
+                <span className="text-lg xl:text-xl font-extrabold text-slate-900 tracking-tight whitespace-nowrap truncate">{m.value}</span>
                 <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">{m.label}</span>
               </div>
             ))}
           </div>
 
           {/* Tech Stack Pills */}
-          <div className="flex flex-wrap gap-1.5 mb-6">
+          <div className="flex flex-wrap gap-1.5 mb-6 min-h-[56px] content-start">
             {project.techStack.slice(0, 4).map((tech, i) => (
               <span
                 key={i}
@@ -156,7 +157,6 @@ export default function ProjectCard({ project, onSelect }) {
               </span>
             )}
           </div>
-        </div>
 
         {/* Action Button Row */}
         <div className="flex items-center gap-2 mt-2">

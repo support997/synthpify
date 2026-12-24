@@ -89,38 +89,18 @@ const VapiWidget = forwardRef(({
   }
 
   return (
-    <div style={{
-      position: 'fixed',
-      bottom: '24px',
-      left: '24px',
-      zIndex: 1000,
-      fontFamily: 'Arial, sans-serif'
-    }}>
+    <div
+      className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 font-sans"
+    >
       {!isConnected && !hideStartButton && (
         <button
           onClick={startCall}
-          style={{
-            background: '#12A594',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '50px',
-            padding: '16px 24px',
-            fontSize: '16px',
-            fontWeight: 'bold',
-            cursor: 'pointer',
-            boxShadow: '0 4px 12px rgba(18, 165, 148, 0.3)',
-            transition: 'all 0.3s ease',
-          }}
-          onMouseOver={(e) => {
-            e.currentTarget.style.transform = 'translateY(-2px)';
-            e.currentTarget.style.boxShadow = '0 6px 16px rgba(18, 165, 148, 0.4)';
-          }}
-          onMouseOut={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = '0 4px 12px rgba(18, 165, 148, 0.3)';
-          }}
+          aria-label="Talk to AI Voice Assistant"
+          className="flex items-center gap-2 rounded-full bg-[#12A594] hover:bg-[#0f8f80] text-white font-semibold cursor-pointer shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all px-4 py-2.5 text-sm sm:px-5 sm:py-3 sm:text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12A594]/60 focus-visible:ring-offset-2"
         >
-          🎤 Talk to Assistant
+          <span aria-hidden="true">🎤</span>
+          <span className="sm:hidden">Talk to AI</span>
+          <span className="hidden sm:inline">Talk to Assistant</span>
         </button>
       )}
 
